@@ -1,0 +1,263 @@
+
+/* Importing the googe font */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root{
+    --main-color:#8e44ad;
+}
+*{
+   font-family: "Montserrat", sans-serif;  
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   outline: none;
+   border: none;
+   text-transform: capitalize;
+   transition: .2s linear; 
+}
+
+.color-switcher{
+  position: fixed;
+  top: 25px; 
+  right: -198px;
+  width: 200px;
+  padding: 10px;
+  background: #fff;
+  z-index: 1000;
+}
+
+.color-switcher.active{
+  right: 0px;
+}
+
+.color-switcher h1{
+  color: var(--main-color);
+  font-size: 20px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #3333;
+  padding: 5px 0;
+  text-align: center;
+}
+
+.color-switcher .switcher-btn{
+  position: absolute;
+  top: 0;
+  left: -55px;  
+  color: var(--main-color);
+  background: #fff;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 20px;
+  border-radius: 1rem;
+}
+
+.color-switcher .switcher-btn i{
+  animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate{
+  100%{
+    transform: rotate(360deg);
+  }
+}
+
+.color-switcher .theme-button-container{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.color-switcher .theme-button-container .theme-button{
+  display: block;
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  margin:5px;
+  cursor: pointer;
+}
+
+
+.container{
+    min-height: 100vh;
+    background: var(--main-color);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    padding-bottom: 80px;
+}
+
+.container .row{
+    color: var(--main-color);
+    width: 890px;
+    border-radius: 20px;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.1);  
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+    
+}
+
+.container .row .box{
+    flex: 1 1 300px;
+    
+}
+
+.container .row .output{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-flow: column;
+    gap: 15px;
+    padding: 30px 20px;
+    border: 3px solid rgba(0,0,0,.1);  
+    box-shadow: 0 8px 18px rgba(0,0,0,.1);
+    border-radius: 20px;
+    text-align: center;
+    background-color: rgba(255, 255, 255, .2);
+}
+
+.container .row .output p{
+    font-size: 20px;
+    color:var(--main-color)
+}
+.container .row .output div{
+    font-size: 25px;
+    color:#019;
+}
+
+.container .row .form .input{
+    width: 100%;
+    background: none;
+    border-radius: 10px;
+    background: rgba(255,255,255 ,.2);
+    border: 1px solid rgba(0,0,0,.2);
+    font-size: 20px;
+    color:#334;  
+    padding: 10px 15px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.container .row .form p{
+    font-size: 20px;
+    color: var(--main-color);
+}
+
+.container .row .form .input::placeholder{
+    color: var(--main-color);
+    text-transform: none;
+}
+
+.container .row .form .tenure input[type="radio"]{
+    display: none;
+}
+.container .row .form .tenure{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.container .row .form .tenure label{
+    font-size: 20px;
+    border-radius: 10px;
+    flex: 1;
+    background-color: var(--main-color);
+    border: 1px solid rgba(0,0,0,.2);
+    text-align: center;
+    color: #fff;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.container .row .form .tenure input[type="radio"]:checked + label{
+    background: rgba(0,0,200, .3);
+}
+
+.container .row .form .calculate{
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+    background: rgba(255, 255, 255, .3);
+    border: 1px solid rgba(0,0,0, .3);
+    font-size: 20px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+.container .row .form .calculate:hover{
+    background-color: var(--main-color);
+    box-shadow: 0 5px 15px rgba(0,0,200,.3);
+    color:#fff;
+}
+
+/* Style for the Download PDF button */
+#downloadPdf {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  font-size: 20px;
+  margin-top: 10px;
+  cursor: pointer;
+  color: var(--main-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#downloadPdf:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+#downloadPdf:hover:enabled {
+  background-color: var(--main-color);
+  box-shadow: 0 5px 15px rgba(0, 0, 200, 0.3);
+  color: #fff;
+}
+
+/* Chart canvas container style */
+#emiChart {
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 15px;
+  margin-top: 25px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 100%;
+}
+
+/* Mobile Responsive Styles */
+/* When screen width is 600px or less (phones/tablets), adjust layout */
+@media (max-width: 600px) {
+  
+  /* Stack the form and output vertically instead of side-by-side */
+  .container .row {
+    width: 100%;           
+    flex-direction: column; 
+    padding: 10px;         
+  }
+  
+  /* Each box (form/output) takes full width */
+  .container .row .box {
+    flex: 1 1 100%;        
+  }
+
+  /* Make the chart canvas responsive and add top margin */
+  #emiChart {
+    max-width: 100%;       
+    margin-top: 20px;      
+  }
+}
+

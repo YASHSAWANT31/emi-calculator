@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI_Calculator</title>
+
+    <!-- Favicon in the Tab -->
+       <link rel="icon" type="image/x-icon/png" href="favicon.png">
+    <!-- Font awesome cdn link-->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+
+    <!--css file link-->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js CDN (added here) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- jsPDF CDN (added here) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+</head>
+<body>
+
+    <div class="color-switcher">
+
+        <div class="switcher-btn">
+            <i class="fas fa-cog"></i>
+        </div>
+        <h1>select color</h1>
+
+        <div class="theme-button-container">
+            <span class="theme-button" data-color="#8e44ad" style="background: #8e44ad;"></span>
+            <span class="theme-button" data-color="#2980b9" style="background: #2980b9;"></span>
+            <span class="theme-button" data-color="#f39c12" style="background: #f39c12;"></span>
+            <span class="theme-button" data-color="#27ae60" style="background: #27ae60;"></span>
+            <span class="theme-button" data-color="#ea2027" style="background: #ea2027;"></span>
+            <span class="theme-button" data-color="#e84393" style="background: #e84393;"></span>
+            <span class="theme-button" data-color="#ff4757" style="background: #ff4757;"></span>
+            <span class="theme-button" data-color="#ffc312" style="background: #ffc312;"></span>
+            <span class="theme-button" data-color="#17c0eb" style="background: #17c0eb;"></span>
+
+        </div>
+    </div>
+   
+    
+    <div class="container">
+
+        <div class="row">
+
+            <div class="form box">
+                <p>Loan Amount (₹)</p>
+                <input type="number" placeholder="enter loan amount"
+                 id="amount" min="10000" max="10000000" maxlength="8"
+                required class="input">
+
+                <p>Interest rate (%)</p>
+                <input type="number" placeholder="enter interest rate"
+                 id="interest" min="1" max="99" maxlength="4"
+                required step="0.01" class="input">
+
+                <p>Loan tenure (year/month)</p>
+                <input type="number" placeholder="enter loan duration"
+                 id="loantenure" min="1" max="360" maxlength="3"
+                required class="input">
+                
+                <div class="tenure">
+                    <input type="radio" name="btn" id="year" checked>
+                    <label for="year">Yearly</label>
+                     <input type="radio" name="btn" id="month" >
+                    <label for="month">Monthly</label>
+                </div>
+
+                <!-- Calculate button added -->
+                <button class="calculate" id="calculate">Calculate</button>  
+
+                 <!-- PDF download button added -->
+                <button id="downloadPdf" disabled>
+                  <i class="fa-solid fa-file-pdf"></i> Download PDF
+                </button>
+            </div>
+
+            <div class="box output">
+                <p>EMI</p>
+                <div id="emi"></div>
+                <p>Total Interest</p>
+                <div id="totalInterest"></div>
+                <p>Total Payment</p>
+                <div id="totalPayment"></div>
+
+                 <!-- Chart canvas added -->
+                <canvas id="emiChart" style="max-width: 400px; margin-top: 20px"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- External JS file -->
+    <script src="script.js"></script>
+</body>
+</html>
